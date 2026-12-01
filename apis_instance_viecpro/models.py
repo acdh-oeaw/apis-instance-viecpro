@@ -205,10 +205,16 @@ class Person(E21_Person, VersionMixin):
                     save = True
         for person in others:
             for label in getattr(person, "labels", []):
+                label = {
+                    key: None if value == "" else value for key, value in label.items()
+                }
                 if label not in new_pers.labels:
                     new_pers.labels.append(label)
                     save = True
             for text in getattr(person, "texts", []):
+                text = {
+                    key: None if value == "" else value for key, value in text.items()
+                }
                 if text not in new_pers.texts:
                     new_pers.texts.append(text)
                     save = True
