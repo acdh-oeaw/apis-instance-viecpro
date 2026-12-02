@@ -272,11 +272,11 @@ msgstr "Person Person Relationstypen"
 
 #: apis_instance_viecpro/models.py
 msgid "person person relation"
-msgstr "Person Person Relationstyp"
+msgstr "Person Person Relation"
 
 #: apis_instance_viecpro/models.py
 msgid "person person relations"
-msgstr "Person Person Relationstypen"
+msgstr "Person Person Relationen"
 
 #: apis_instance_viecpro/models.py
 msgid "person place relation type"
