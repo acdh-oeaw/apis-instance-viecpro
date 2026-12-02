@@ -542,6 +542,12 @@ class InstitutionInstitutionRelation(LegacyRelation):
         verbose_name=_("type"),
     )
 
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
+
 
 class InstitutionPlaceRelationType(LegacyRelationType):
     class Meta:
@@ -566,6 +572,12 @@ class InstitutionPlaceRelation(LegacyRelation):
         verbose_name=_("type"),
     )
 
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
+
 
 class PersonEventRelationType(LegacyRelationType):
     class Meta:
@@ -589,6 +601,12 @@ class PersonEventRelation(LegacyRelation):
         null=True,
         verbose_name=_("type"),
     )
+
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
 
 
 class OverarchingFunctionalTerm(SimpleLabelModel):
@@ -671,6 +689,12 @@ class PersonInstitutionRelation(LegacyRelation):
         verbose_name=_("type"),
     )
 
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
+
 
 class PersonPersonRelationType(LegacyRelationType):
     class Meta:
@@ -703,6 +727,12 @@ class PersonPersonRelation(LegacyRelation):
         verbose_name=_("type"),
     )
 
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
+
 
 class PersonPlaceRelationType(LegacyRelationType):
     class Meta:
@@ -726,6 +756,12 @@ class PersonPlaceRelation(LegacyRelation):
         null=True,
         verbose_name=_("type"),
     )
+
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
 
 
 class PlaceEventRelationType(LegacyRelationType):
@@ -751,6 +787,12 @@ class PlaceEventRelation(LegacyRelation):
         verbose_name=_("type"),
     )
 
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
+
 
 class PlacePlaceRelationType(LegacyRelationType):
     class Meta:
@@ -774,6 +816,12 @@ class PlacePlaceRelation(LegacyRelation):
         null=True,
         verbose_name=_("type"),
     )
+
+    @property
+    def subj_to_obj_text(self) -> str:
+        if self.type:
+            return f"{self.subj} {self.type.label} {self.obj}"
+        return super().subj_to_obj_text()
 
 
 # Relationen
