@@ -101,7 +101,7 @@ wheels = [
 
 [[package]]
 name = "apis-core-rdf"
-version = "0.74.0"
+version = "0.75.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "acdh-arche-assets" },
@@ -123,9 +123,9 @@ dependencies = [
     { name = "rdflib" },
     { name = "tablib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7a/e4/64e7982bded3dc8bc283dad882c0e13cd3965df063a105f43952a02779f7/apis_core_rdf-0.74.0.tar.gz", hash = "sha256:3d22f18308dfcee300d735ad58ce5104fefa709d8a0bea1be2933a066f47f827", size = 385786, upload-time = "2026-11-10T16:05:59.898Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2a/5f/963760d6163339afa6f6038735657065c1cf798067dd42f7d06ac38b2a45/apis_core_rdf-0.75.0.tar.gz", hash = "sha256:d5f622d978495c5968122fa81d941c68e1292fac6614125308f2f556212b6675", size = 394501, upload-time = "2026-12-03T17:44:40.888Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0e/7c/b051c4191c7b8ad1edd6f91b26a8beec69908d3c5b79f6ae1d008084f72d/apis_core_rdf-0.74.0-py3-none-any.whl", hash = "sha256:bb9d7dc7e85d3fa996b97de6ebdb8f8e55ff1e1edc64923602e29734ab0c681b", size = 330370, upload-time = "2026-11-10T16:05:58.084Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/1a/c6ffeae91cfbb7dad9a3a6a18cfea12cb2ec8704e99d020d9dd51af582d4/apis_core_rdf-0.75.0-py3-none-any.whl", hash = "sha256:e6ee6985336db5e32137151e9ab596a014b0f18848e296233e01f3143e8d5640", size = 332954, upload-time = "2026-12-03T17:44:39.272Z" },
 ]
 
 [[package]]
@@ -153,7 +153,7 @@ dev = [
 requires-dist = [
     { name = "apis-acdhch-default-settings", specifier = "==2.24.2" },
     { name = "apis-bibsonomy", specifier = ">=0.15.2" },
-    { name = "apis-core-rdf", specifier = "==0.74.0" },
+    { name = "apis-core-rdf", specifier = "==0.75.0" },
     { name = "django-auditlog", specifier = "==3.4.1" },
     { name = "django-grouper", specifier = ">=0.5.3" },
     { name = "django-interval", specifier = "==0.5.4" },
