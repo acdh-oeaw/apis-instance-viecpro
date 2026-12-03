@@ -137,7 +137,6 @@ class Person(E21_Person, VersionMixin):
     )
     references = models.TextField(blank=True, null=True, verbose_name=_("references"))
     notes = models.TextField(blank=True, null=True, verbose_name=_("notes"))
-    published = models.BooleanField(default=False, verbose_name=_("published"))
 
     objects = ViecproModelManager()
 
@@ -325,7 +324,6 @@ class Institution(E74_Group, VersionMixin):
     )
     references = models.TextField(blank=True, null=True, verbose_name=_("references"))
     notes = models.TextField(blank=True, null=True, verbose_name=_("notes"))
-    published = models.BooleanField(default=False, verbose_name=_("published"))
 
     # imported from pointers to labels
     labels = JSONEditorField(
@@ -379,7 +377,6 @@ class Event(VersionMixin, Entity):
     )
     references = models.TextField(blank=True, null=True, verbose_name=_("references"))
     notes = models.TextField(blank=True, null=True, verbose_name=_("notes"))
-    published = models.BooleanField(default=False, verbose_name=_("published"))
 
     # imported from pointers to labels
     labels = JSONEditorField(
@@ -431,7 +428,6 @@ class Place(E53_Place, VersionMixin):
     )
     references = models.TextField(blank=True, null=True, verbose_name=_("references"))
     notes = models.TextField(blank=True, null=True, verbose_name=_("notes"))
-    published = models.BooleanField(default=False, verbose_name=_("published"))
 
     # imported from pointers to labels
     labels = JSONEditorField(
