@@ -7,7 +7,6 @@ if "apis_ontology" in INSTALLED_APPS:
     INSTALLED_APPS.remove("apis_ontology")
 INSTALLED_APPS.insert(0, "apis_instance_viecpro")
 INSTALLED_APPS += ["simple_history"]
-INSTALLED_APPS += ["django.contrib.postgres"]
 INSTALLED_APPS += ["django_interval"]
 INSTALLED_APPS += ["apis_bibsonomy"]
 INSTALLED_APPS += ["django_json_editor_field"]
