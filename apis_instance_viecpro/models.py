@@ -542,7 +542,7 @@ class InstitutionInstitutionRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class InstitutionPlaceRelationType(LegacyRelationType):
@@ -572,7 +572,7 @@ class InstitutionPlaceRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class PersonEventRelationType(LegacyRelationType):
@@ -602,7 +602,7 @@ class PersonEventRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class OverarchingFunctionalTerm(SimpleLabelModel):
@@ -689,7 +689,7 @@ class PersonInstitutionRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class PersonPersonRelationType(LegacyRelationType):
@@ -727,7 +727,7 @@ class PersonPersonRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class PersonPlaceRelationType(LegacyRelationType):
@@ -757,7 +757,7 @@ class PersonPlaceRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class PlaceEventRelationType(LegacyRelationType):
@@ -787,7 +787,7 @@ class PlaceEventRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 class PlacePlaceRelationType(LegacyRelationType):
@@ -817,7 +817,7 @@ class PlacePlaceRelation(LegacyRelation):
     def subj_to_obj_text(self) -> str:
         if self.type:
             return f"{self.subj} {self.type.label} {self.obj}"
-        return super().subj_to_obj_text()
+        return super().subj_to_obj_text
 
 
 # Relationen
