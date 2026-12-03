@@ -19,19 +19,19 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apis_instance_viecpro/models.py
-msgid "Status"
+msgid "status"
 msgstr "Status"
 
 #: apis_instance_viecpro/models.py
-msgid "Statuses"
+msgid "statuses"
 msgstr "Statusse"
 
 #: apis_instance_viecpro/models.py
-msgid "Source"
+msgid "source"
 msgstr "Quelle"
 
 #: apis_instance_viecpro/models.py
-msgid "Sources"
+msgid "sources"
 msgstr "Quellen"
 
 #: apis_instance_viecpro/models.py
