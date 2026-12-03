@@ -50,8 +50,8 @@ class Ampel(GenericModel):
     content_object = GenericForeignKey("content_type", "object_id")
 
     class Meta:
-        verbose_name = _("Status")
-        verbose_name_plural = _("Statuses")
+        verbose_name = _("status")
+        verbose_name_plural = _("statuses")
         constraints = [
             models.UniqueConstraint(
                 fields=("content_type", "object_id"), name="unique_content_object"
@@ -67,8 +67,8 @@ class Ampel(GenericModel):
 
 class Source(GenericModel):
     class Meta:
-        verbose_name = _("Source")
-        verbose_name_plural = _("Sources")
+        verbose_name = _("source")
+        verbose_name_plural = _("sources")
 
     orig_filename = models.CharField(
         max_length=255, verbose_name=_("original filename")
