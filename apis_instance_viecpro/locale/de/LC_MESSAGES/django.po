@@ -224,7 +224,7 @@ msgstr "Funktionsoberbegriffe"
 
 #: apis_instance_viecpro/models.py
 msgid "field of activity"
-msgstr "Tätigkeitsfeld"
+msgstr "Tätigkeitsbereich"
 
 #: apis_instance_viecpro/models.py
 msgid "function generic term"
