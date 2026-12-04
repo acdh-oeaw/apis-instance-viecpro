@@ -500,8 +500,8 @@ class LegacyRelationType(VersionMixin, GenericModel):
     class Meta:
         abstract = True
 
-    label = models.CharField(max_length=255, blank=True, null=True)
-    label_reverse = models.CharField(max_length=255, blank=True, null=True)
+    label = models.CharField(max_length=255, blank=False, null=True)
+    label_reverse = models.CharField(max_length=255, blank=False, null=True)
     legacy_vocab_id = models.IntegerField(null=True, editable=False)
 
     def __str__(self):
