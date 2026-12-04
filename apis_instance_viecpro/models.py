@@ -11,6 +11,7 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models, transaction
+from django.db.models import OuterRef, Subquery
 from django.forms.models import model_to_dict
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
@@ -522,7 +523,29 @@ class InstitutionInstitutionRelationType(LegacyRelationType):
     )
 
 
+class InstitutionInstitutionRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_label=Subquery(
+                    Institution.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "label"
+                    )[:1]
+                ),
+                obj_label=Subquery(
+                    Institution.objects.filter(pk=OuterRef("obj_object_id")).values(
+                        "label"
+                    )[:1]
+                ),
+            )
+        )
+
+
 class InstitutionInstitutionRelation(LegacyRelation):
+    objects = InstitutionInstitutionRelationManager()
+
     # 1684 ApisRelationsInstitutioninstitution
     class Meta:
         verbose_name = _("institution institution relation")
@@ -552,7 +575,29 @@ class InstitutionPlaceRelationType(LegacyRelationType):
         verbose_name_plural = _("institution place relation types")
 
 
+class InstitutionPlaceRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_label=Subquery(
+                    Institution.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "label"
+                    )[:1]
+                ),
+                obj_label=Subquery(
+                    Place.objects.filter(pk=OuterRef("obj_object_id")).values("label")[
+                        :1
+                    ]
+                ),
+            )
+        )
+
+
 class InstitutionPlaceRelation(LegacyRelation):
+    objects = InstitutionPlaceRelationManager()
+
     # 903 ApisRelationsInstitutionplace
     class Meta:
         verbose_name = _("institution place relation")
@@ -582,7 +627,34 @@ class PersonEventRelationType(LegacyRelationType):
         verbose_name_plural = _("person event relation types")
 
 
+class PersonEventRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_forename=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "forename"
+                    )[:1]
+                ),
+                subj_surname=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "surname"
+                    )[:1]
+                ),
+                obj_label=Subquery(
+                    Event.objects.filter(pk=OuterRef("obj_object_id")).values("name")[
+                        :1
+                    ]
+                ),
+            )
+        )
+
+
 class PersonEventRelation(LegacyRelation):
+    objects = PersonEventRelationManager()
+
     # 80 ApisRelationsPersonevent
     class Meta:
         verbose_name = _("person event relation")
@@ -674,7 +746,34 @@ class PersonInstitutionRelationType(LegacyRelationType):
     )
 
 
+class PersonInstitutionRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_forename=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "forename"
+                    )[:1]
+                ),
+                subj_surname=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "surname"
+                    )[:1]
+                ),
+                obj_label=Subquery(
+                    Institution.objects.filter(pk=OuterRef("obj_object_id")).values(
+                        "label"
+                    )[:1]
+                ),
+            )
+        )
+
+
 class PersonInstitutionRelation(LegacyRelation):
+    objects = PersonInstitutionRelationManager()
+
     # 80088 ApisRelationsPersoninstitution
     # ApisRelationsPersoninstitution.relation_type = Funktionstyp
     # ApisVocabulariesVocabsbaseclass.description = FunctionType.comment (falls das ausefüllt ist)
@@ -714,7 +813,39 @@ class PersonPersonRelationType(LegacyRelationType):
     )
 
 
+class PersonPersonRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_forename=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "forename"
+                    )[:1]
+                ),
+                subj_surname=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "surname"
+                    )[:1]
+                ),
+                obj_forename=Subquery(
+                    Person.objects.filter(pk=OuterRef("obj_object_id")).values(
+                        "forename"
+                    )[:1]
+                ),
+                obj_surname=Subquery(
+                    Person.objects.filter(pk=OuterRef("obj_object_id")).values(
+                        "surname"
+                    )[:1]
+                ),
+            )
+        )
+
+
 class PersonPersonRelation(LegacyRelation):
+    objects = PersonPersonRelationManager()
+
     # 21811 ApisRelationsPersonperson
     class Meta:
         verbose_name = _("person person relation")
@@ -744,7 +875,34 @@ class PersonPlaceRelationType(LegacyRelationType):
         verbose_name_plural = _("person place relation types")
 
 
+class PersonPlaceRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_forename=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "forename"
+                    )[:1]
+                ),
+                subj_surname=Subquery(
+                    Person.objects.filter(pk=OuterRef("subj_object_id")).values(
+                        "surname"
+                    )[:1]
+                ),
+                obj_label=Subquery(
+                    Place.objects.filter(pk=OuterRef("obj_object_id")).values("label")[
+                        :1
+                    ]
+                ),
+            )
+        )
+
+
 class PersonPlaceRelation(LegacyRelation):
+    objects = PersonPlaceRelationManager()
+
     # 8150 ApisRelationsPersonplace
     class Meta:
         verbose_name = _("person place relation")
@@ -774,7 +932,29 @@ class PlaceEventRelationType(LegacyRelationType):
         verbose_name_plural = _("place event relation types")
 
 
+class PlaceEventRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_label=Subquery(
+                    Place.objects.filter(pk=OuterRef("subj_object_id")).values("label")[
+                        :1
+                    ]
+                ),
+                obj_name=Subquery(
+                    Event.objects.filter(pk=OuterRef("obj_object_id")).values("name")[
+                        :1
+                    ]
+                ),
+            )
+        )
+
+
 class PlaceEventRelation(LegacyRelation):
+    objects = PlaceEventRelationManager()
+
     # 14 ApisRelationsPlaceevent
     class Meta:
         verbose_name = _("place event relation")
@@ -804,7 +984,29 @@ class PlacePlaceRelationType(LegacyRelationType):
         verbose_name_plural = _("place place relation types")
 
 
+class PlacePlaceRelationManager(InheritanceManager):
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                subj_label=Subquery(
+                    Place.objects.filter(pk=OuterRef("subj_object_id")).values("label")[
+                        :1
+                    ]
+                ),
+                obj_label=Subquery(
+                    Place.objects.filter(pk=OuterRef("obj_object_id")).values("label")[
+                        :1
+                    ]
+                ),
+            )
+        )
+
+
 class PlacePlaceRelation(LegacyRelation):
+    objects = PlacePlaceRelationManager()
+
     # 3045 ApisRelationsPlaceplace
     class Meta:
         verbose_name = _("place place relation")
