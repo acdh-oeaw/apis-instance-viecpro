@@ -48,3 +48,22 @@ def custom_group_filter(queryset, request):
 
 
 GROUP_FILTER = custom_group_filter
+
+FIELDS_OF_ACTIVITY = [
+    "betreuende, lehrende & geistliche Tätigkeit",
+    "verwaltende Tätigkeit (z.T. mit Leitungs- & Beratungskompetenz)",
+    "medizinische & körpernahe Tätigkeit",
+    "musikalische Tätigkeit",
+    "logistische Tätigkeit",
+    "kontrollierende Tätigkeit",
+    "jagende Tätigkeit",
+    "dienende Tätigkeit",
+    "versorgende Tätigkeit",
+    "assistierende Tätigkeit (z.T. mit Anwartschaft)",
+    "juristische Tätigkeit",
+    "sonstige Tätigkeit",
+    "gestaltende & technische Tätigkeit",
+    "gesellige & repräsentative Tätigkeit",
+    "militärische Tätigkeit",
+    "vermittelnde Tätigkeit",
+]
