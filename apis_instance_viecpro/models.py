@@ -7,6 +7,7 @@ from apis_core.generic.abc import GenericModel, SimpleLabelModel
 from apis_core.history.models import VersionMixin
 from apis_core.relations.models import Relation
 from apis_core.uris.models import Uri
+from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models, transaction
@@ -610,8 +611,15 @@ class OverarchingFunctionalTerm(SimpleLabelModel):
         verbose_name = _("overarching functional term")
         verbose_name_plural = _("overarching functional terms")
 
+    def get_field_of_activity_choices():
+        return {i: i for i in settings.FIELDS_OF_ACTIVITY}
+
     field_of_activity = models.CharField(
-        max_length=400, null=True, blank=True, verbose_name=_("field of activity")
+        max_length=400,
+        null=True,
+        blank=True,
+        verbose_name=_("field of activity"),
+        choices=get_field_of_activity_choices(),
     )
     label = models.CharField(
         max_length=255, null=True, blank=True, verbose_name=_("function generic term")
