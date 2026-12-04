@@ -131,10 +131,6 @@ msgid "end"
 msgstr "Ende"
 
 #: apis_instance_viecpro/models.py
-msgid "status"
-msgstr "Status"
-
-#: apis_instance_viecpro/models.py
 msgid "event type"
 msgstr "Ereignistyp"
 
@@ -237,10 +233,6 @@ msgstr "Funktionsoberbegriff"
 #: apis_instance_viecpro/models.py
 msgid "definition"
 msgstr "Definition"
-
-#: apis_instance_viecpro/models.py
-msgid "source"
-msgstr "Quelle"
 
 #: apis_instance_viecpro/models.py
 msgid "person institution relation type"
