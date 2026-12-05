@@ -234,18 +234,18 @@ class Person(E21_Person, VersionMixin):
             reld = clean_dict(reld)
             reld["content_type"] = ContentType.objects.get_for_model(rel)
             if reld not in relations_dicts.values():
-                relations_dicts[rel.id] = reld
+                oldid = rel.id
+                relations_dicts[oldid] = reld
+                rel._state.adding = True
+                rel.pk = rel.id = None
                 rel.save()
-                continue
-            # move references from relations that have not been moved
-            # and let them point to the moved relation that has the
-            # same attributes
-            for key, value in relations_dicts.items():
-                if value == reld:
-                    Reference.objects.filter(
-                        content_type=reld["content_type"], object_id=rel.id
-                    ).update(object_id=key)
-                    rel.delete()
+                for ref in Reference.objects.filter(
+                    content_type=reld["content_type"], object_id=oldid
+                ):
+                    ref.pk = ref.id = None
+                    ref._state.adding = True
+                    ref.object_id = rel.pk
+                    ref.save()
 
         obj_relations = Relation.objects.filter(
             obj_content_type=self.get_self_content_type, obj_object_id__in=pers_ids
@@ -256,18 +256,18 @@ class Person(E21_Person, VersionMixin):
             reld = clean_dict(reld)
             reld["content_type"] = ContentType.objects.get_for_model(rel)
             if reld not in relations_dicts.values():
-                relations_dicts[rel.id] = reld
+                oldid = rel.id
+                relations_dicts[oldid] = reld
+                rel._state.adding = True
+                rel.pk = rel.id = None
                 rel.save()
-                continue
-            # move references from relations that have not been moved
-            # and let them point to the moved relation that has the
-            # same attributes
-            for key, value in relations_dicts.items():
-                if value == reld:
-                    Reference.objects.filter(
-                        content_type=reld["content_type"], object_id=rel.id
-                    ).update(object_id=key)
-                    rel.delete()
+                for ref in Reference.objects.filter(
+                    content_type=reld["content_type"], object_id=oldid
+                ):
+                    ref.pk = ref.id = None
+                    ref._state.adding = True
+                    ref.object_id = rel.pk
+                    ref.save()
 
         for ref in Reference.objects.filter(
             content_type=self.get_self_content_type, object_id__in=pers_ids
